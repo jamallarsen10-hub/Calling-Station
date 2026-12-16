@@ -1,0 +1,335 @@
+#memory {
+  border: 1px solid #b4d0c7;
+  border-left: 4px solid #137463;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #f2faf6, #fcfdf8);
+  margin: 12px 0;
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+.cap {
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 1.4px;
+  color: #195c4d;
+  display: flex;
+  justify-content: space-between;
+}
+#saved {
+  letter-spacing: 0;
+  font-size: 12px;
+}
+#memory label,
+#calc label {
+  display: block;
+  font-size: 14px;
+  font-weight: 550;
+  margin: 6px 0;
+  min-width: 0;
+}
+#memory input,
+#params input,
+#sheet {
+  width: 100%;
+  min-width: 0;
+  margin-top: 4px;
+}
+#memory button,
+#customer button {
+  margin: 4px 4px 0 0;
+}
+#memory #approve,
+#preview,
+#customer button:last-child {
+  background: #145c51;
+  color: white;
+}
+#recap p:last-child {
+  font-style: italic;
+  color: #35594f;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+#problem,
+.late {
+  color: #9b301e;
+  font-weight: 650;
+}
+.complete {
+  color: #176449;
+}
+#syncMemory small {
+  font-size: 12px;
+  color: #42635b;
+}
+#sheet {
+  font-size: 16px;
+  font-weight: 650;
+}
+#params,
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 10px;
+}
+#math[hidden],
+#gain[hidden] {
+  display: none;
+}
+#calc {
+  border: 1px solid #bad3c7;
+  border-radius: 10px;
+  background: white;
+  padding: 10px;
+  scroll-margin: 12px;
+}
+#answerSheet,
+#customer section {
+  white-space: pre-line;
+  line-height: 1.65;
+  background: #e6f3ed;
+  font-weight: 600;
+  padding: 14px;
+  border-radius: 10px;
+  margin: 10px 0;
+}
+#customer {
+  color: #163e34;
+  width: min(560px, 94vw);
+  padding: 26px;
+  border: 0;
+  border-radius: 16px;
+}
+#customer::backdrop {
+  background: #092d28aa;
+}
+#customer h2 {
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+#customer p {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+#customer footer {
+  margin-top: 20px;
+}
+#customer label {
+  display: block;
+  padding: 12px 0;
+}
+#review h4 {
+  color: #126250;
+  margin: 12px 0 4px;
+}
+.reviewRow {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+#desk,
+#scriptPane {
+  overflow-wrap: anywhere;
+}
+#desk button,
+#scriptPane button,
+nav button,
+#customer button,
+summary,
+select {
+  min-height: 44px;
+}
+#desk button,
+#scriptPane button {
+  font-size: 14px;
+}
+#desk summary {
+  display: list-item;
+  padding-top: 10px;
+}
+:focus-visible {
+  outline: 3px solid #1879a8;
+  outline-offset: 2px;
+}
+#rank + button {
+  margin-left: 6px;
+}
+#desk #actions button:last-child {
+  color: #9d2f22;
+}
+@media (max-width: 920px) {
+  header {
+    font-size: 13px;
+    gap: 6px 12px;
+    padding: 7px 12px;
+  }
+  header b {
+    width: 100%;
+  }
+  aside,
+  #bar {
+    font-size: 13px;
+    padding: 5px 12px;
+  }
+  #stats {
+    width: 100%;
+  }
+  #bar {
+    gap: 6px;
+  }
+  main {
+    height: auto;
+    overflow: auto;
+  }
+  nav {
+    max-height: 135px;
+  }
+  article {
+    padding: 12px;
+  }
+  #desk #flow {
+    top: 0;
+  }
+  #due,
+  #when,
+  #result {
+    max-width: 100%;
+  }
+  #math {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+@media print {
+  body:has(#customer[open]) > :not(#customer) {
+    display: none !important;
+  }
+  #customer[open] {
+    display: block;
+    position: static;
+    border: 0;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+  }
+  #customer::backdrop,
+  #customer footer {
+    display: none !important;
+  }
+  body {
+    height: auto !important;
+    display: block !important;
+    background: white;
+  }
+}
+
+.insight {
+  padding: 16px;
+  background: #e9f4ee;
+  border-left: 4px solid #12715b;
+  margin-bottom: 18px;
+  break-inside: avoid;
+}
+.insight strong {
+  display: block;
+  font-size: 26px;
+  letter-spacing: -0.5px;
+  margin-bottom: 10px;
+}
+.insight .bar {
+  border-top: 7px solid #157461;
+  margin: 4px 0 10px;
+}
+.insight div:first-of-type .bar {
+  border-color: #70847b;
+}
+#customer p {
+  break-inside: avoid;
+}
+#desk #useSheet {
+  font-size: 13px;
+}
+@media print {
+  @page {
+    margin: 18mm;
+  }
+  #customer {
+    font-size: 11pt;
+  }
+  #customer p {
+    margin: 5pt 0;
+    padding: 5pt 0;
+  }
+  #customer small {
+    font-size: 10pt;
+  }
+}
+#lastCall {
+  font-size: 14px;
+  font-weight: 600;
+  color: #264f47;
+  margin: 5px 0;
+}
+#privateNotes small {
+  display: block;
+  margin-bottom: 6px;
+}
+#privateNotes textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+#callTools {
+  margin: 8px 0;
+  font-size: 14px;
+}
+#callTools label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+#callTools input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+#callFilter {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f4f5f1;
+  min-height: 44px;
+  font-weight: 650;
+  font-size: 14px;
+  cursor: pointer;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #ccd6cf;
+}
+#hideCalled {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  accent-color: #145c51;
+}
+#filterCount {
+  margin-left: auto;
+  color: #145c51;
+  font-size: 13px;
+}
+@media (max-width: 920px) {
+  main nav {
+    max-height: 190px;
+  }
+}

@@ -1,0 +1,101 @@
+body {
+  background: #f1f5f2;
+  color: #183e39;
+}
+header {
+  align-items: center;
+  padding: 16px 3%;
+  gap: 18px;
+  background: #103d36;
+}
+header b {
+  font:
+    600 24px Georgia,
+    serif;
+  letter-spacing: -0.65px;
+}
+header a {
+  color: #e0f6ed;
+  font-size: 14px;
+  text-underline-offset: 4px;
+}
+aside {
+  background: #daf0e5;
+  font-size: 14px;
+  color: #174b40;
+}
+#bar {
+  padding: 10px 3%;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+main {
+  grid-template-columns: minmax(260px, 24%) minmax(340px, 38%) minmax(
+      330px,
+      38%
+    );
+  height: calc(100dvh - 166px);
+}
+nav,
+article {
+  min-width: 0;
+}
+#num {
+  font-size: 18px;
+  color: #42625d;
+}
+#list button {
+  padding: 12px;
+}
+#flow {
+  position: static;
+}
+#actions button {
+  min-height: 44px;
+}
+#scriptPane {
+  padding-top: 12px;
+}
+@media (max-width: 980px) {
+  main {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+  main nav {
+    max-height: 240px;
+    overflow-y: auto;
+  }
+  header {
+    gap: 12px;
+    padding: 15px 12px;
+  }
+  header b {
+    font-size: 20px;
+  }
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+    max-width: 100%;
+  }
+  button {
+    min-height: 40px;
+  }
+  #bar {
+    font-size: 13px;
+  }
+  article {
+    padding: 16px;
+  }
+  article,
+  nav {
+    overflow-wrap: anywhere;
+  }
+  .coachHead {
+    position: static;
+  }
+  #scriptPane {
+    padding-bottom: 48px;
+  }
+}

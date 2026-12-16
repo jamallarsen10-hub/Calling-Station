@@ -1,0 +1,628 @@
+<!doctype html><meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width, initial-scale=1"
+/><link rel="stylesheet" href="delivery.css" /><title>
+  Calling Station · Call practice
+</title>
+<meta
+  http-equiv="Content-Security-Policy"
+  content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'"
+/>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: #f4f5f1;
+    color: #183733;
+    font: 16px/1.4 system-ui;
+  }
+  header {
+    background: #123f39;
+    color: white;
+    padding: 14px 3%;
+    display: flex;
+    gap: 22px;
+    align-items: center;
+  }
+  header a {
+    color: #cdf7de;
+  }
+  b {
+    margin-right: auto;
+  }
+  aside {
+    background: #ffe7bb;
+    padding: 10px 3%;
+  }
+  main {
+    display: grid;
+    grid-template-columns: 40% 60%;
+    height: calc(100vh - 110px);
+  }
+  nav,
+  article {
+    overflow: auto;
+    padding: 16px;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    padding: 8px;
+    border: 1px solid #ccd6cf;
+    border-radius: 8px;
+    background: white;
+    color: inherit;
+  }
+  button {
+    cursor: pointer;
+  }
+  nav button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin: 6px 0;
+    font-size: 14px;
+  }
+  button:hover,
+  button.active {
+    background: #145c51;
+    color: white;
+  }
+  article {
+    background: white;
+    padding: 18px 5%;
+  }
+  h2,
+  p {
+    margin: 6px 0 12px;
+  }
+  small {
+    font-weight: 600;
+  }
+  textarea {
+    width: 100%;
+    height: 68px;
+  }
+  a {
+    color: #166752;
+  }
+  summary {
+    cursor: pointer;
+  }
+  #num {
+    font-size: 26px;
+    font-weight: bold;
+  }
+  #search {
+    width: 100%;
+  }
+  #coach {
+    background: #edf5f1;
+    padding: 13px;
+    border-radius: 10px;
+    margin: 10px 0;
+  }
+  #reply {
+    width: 100%;
+    margin: 7px 0;
+  }
+  #pitch {
+    font-size: 18px;
+  }
+  summary {
+    font-weight: 600;
+    padding: 6px 0;
+  }
+  #math input {
+    width: 100%;
+  }
+  #math {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  #gain {
+    display: block;
+    padding: 10px 0;
+    font-weight: 600;
+  }
+  header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  main {
+    flex: 1;
+    min-height: 0;
+  }
+  article {
+    padding-top: 12px;
+  }
+  #coach p {
+    margin-bottom: 5px;
+  }
+  #drill {
+    float: right;
+  }
+  #why {
+    font-size: 14px;
+  }
+  #bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 2%;
+    background: #dbeae4;
+    font-size: 14px;
+  }
+  #stats {
+    margin-right: auto;
+    font-weight: 600;
+  }
+  main {
+    grid-template-columns: 25% 38% 37%;
+  }
+  main > * {
+    min-width: 0;
+  }
+  article {
+    padding: 12px 4%;
+    border-left: 1px solid #ddd;
+  }
+  #scriptPane {
+    background: #f7faf8;
+  }
+  #actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    margin: 8px 0;
+  }
+  #actions button,
+  button,
+  select {
+    font-size: 13px;
+    padding: 7px;
+  }
+  #actions button:last-child {
+    color: #b23822;
+  }
+  #actions button:last-child:hover {
+    background: #fee;
+  }
+  #finish {
+    background: #145c51;
+    color: white;
+  }
+  button:disabled {
+    opacity: 0.45;
+  }
+  #guide {
+    font-weight: 600;
+    color: #075b51;
+  }
+  #flow {
+    position: sticky;
+    top: -12px;
+    background: #fff;
+    padding: 7px 0;
+    z-index: 1;
+  }
+  h2 {
+    font-size: 19px;
+  }
+  nav {
+    font-size: 13px;
+  }
+  #due,
+  #when {
+    max-width: 48%;
+  }
+  #phoneQR img {
+    max-width: 100%;
+  }
+  @media (max-width: 920px) {
+    main {
+      grid-template-columns: 30% 70%;
+      overflow: auto;
+      display: block;
+    }
+    nav {
+      max-height: 210px;
+    }
+    #bar {
+      flex-wrap: wrap;
+    }
+    article {
+      overflow: visible;
+    }
+  }
+  #scriptPane {
+    background: #fafbf7;
+    padding-top: 0;
+    line-height: 1.42;
+  }
+  .coachHead {
+    position: sticky;
+    top: 0;
+    background: #fafbf7;
+    padding: 10px 0;
+    border-bottom: 1px solid #ccd9d2;
+    z-index: 2;
+    margin-bottom: 10px;
+  }
+  .coachHead h2 {
+    font-size: 21px;
+    letter-spacing: -0.5px;
+    margin: 0 0 6px;
+  }
+  .coachTabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    font-weight: 650;
+  }
+  .coachTabs a {
+    margin-left: auto;
+  }
+  .coachTabs [aria-pressed="true"],
+  #tryLine {
+    background: #104e42;
+    color: white;
+  }
+  #scriptPane button {
+    font-weight: 650;
+  }
+  #scriptPane p {
+    margin: 4px 0 6px;
+  }
+  .headline,
+  #closeLine:not(:empty):before {
+    display: block;
+    color: #0c604d;
+    font-size: 13px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    font-weight: 850;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    margin: 0 0 8px;
+  }
+  #closeLine:not(:empty):before {
+    content: "Next step";
+    margin-top: 12px;
+  }
+  #closeLine:empty {
+    display: none;
+  }
+  .lineBox,
+  .askBox,
+  #coach {
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin: 9px 0;
+  }
+  .lineBox {
+    background: white;
+    border: 1px solid #dce4db;
+  }
+  .askBox {
+    background: #fff0c9;
+    border-left: 5px solid #cc871d;
+  }
+  .askBox .headline {
+    color: #764200;
+  }
+  #ask,
+  #say,
+  #ownerLine {
+    font-size: 18px;
+    font-weight: 730;
+    line-height: 1.35;
+  }
+  #pitch,
+  #closeLine,
+  #practiceTip {
+    font-size: 16px;
+    font-weight: 550;
+  }
+  #scriptPane small {
+    font-size: 12px;
+    color: #4f645e;
+  }
+  #reply,
+  #scenario {
+    width: 100%;
+    font-size: 15px;
+    font-weight: 650;
+    margin: 4px 0 12px;
+  }
+  #coach {
+    background: #e2f2eb;
+    border-left: 5px solid #137054;
+  }
+  #coach label {
+    padding-top: 5px;
+  }
+  .listen {
+    font-size: 14px;
+    background: #ffffffb8;
+    padding: 9px;
+    border-radius: 6px;
+    margin: 10px 0;
+  }
+  .listen strong {
+    display: block;
+    color: #135c4d;
+  }
+  #scriptPane summary {
+    font-weight: 730;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  #scriptPane h3 {
+    margin: 15px 0 5px;
+    font-size: 18px;
+  }
+  #scriptPane [hidden] {
+    display: none !important;
+  }
+  @media (max-width: 920px) {
+    .coachHead {
+      position: static;
+    }
+  }</style
+><link rel="stylesheet" href="practice.css" />
+<header>
+  <b>Calling Station</b><a href="#desk">Call desk</a
+  ><a href="#scriptPane" id="practiceJump">Practice</a>
+</header>
+<aside>
+  Practice with fictional contacts. Notes stay in this browser. Use sample data
+  only.
+</aside>
+<div id="bar">
+  <span id="stats"></span><button id="focus">Start 50:00</button
+  ><label
+    ><input type="checkbox" checked id="auto" /> Next card after 10s</label
+  >
+</div>
+<main>
+  <nav>
+    <select
+      id="scope"
+      aria-label="Call list"
+      style="width: 100%; font-weight: 700; margin-bottom: 7px"
+    >
+      <option value="">All 14 examples</option>
+      <option value="hosting">Hosting</option>
+      <option value="rental">Rentals</option></select
+    ><label id="callFilter"
+      ><input type="checkbox" id="hideCalled" aria-controls="list" />Hide called
+      today <span id="filterCount" role="status"></span
+    ></label>
+    <details>
+      <summary>Follow-ups &amp; retries</summary>
+      <div id="review"></div>
+    </details>
+    <input id="search" placeholder="Find name, address or number" />
+    <div id="list"></div>
+  </nav>
+  <article id="desk">
+    <button id="prev">← Previous</button> <button id="next">Next →</button>
+    <small id="rank"></small>
+    <h2 id="who"></h2>
+    <div id="addr"></div>
+    <div><a id="num"></a> <button hidden id="scan"></button></div>
+    <div hidden id="phoneQR"></div>
+    <small id="flag"></small>
+    <div hidden>
+      <span id="syncState"></span><input type="checkbox" id="recordOK" />
+    </div>
+    <div id="flow">
+      <button id="timer">Start call timer</button>
+      <button id="finish">Log &amp; advance</button>
+      <button id="cancel" hidden>Cancel · Esc</button>
+      <div id="guide" aria-live="polite"></div>
+    </div>
+    <div id="actions"></div>
+    <hr />
+    <small>CALL OUTCOME &amp; FOLLOW-UP</small>
+    <p>
+      <select aria-label="Call outcome" id="result">
+        <option>On hold</option>
+        <option>No answer</option>
+        <option>Spoke</option>
+        <option>Callback requested</option>
+        <option>Wrong number</option>
+        <option>Do not call</option>
+      </select>
+      Follow-up <input type="date" aria-label="Follow-up date" id="due" />
+      <input type="time" aria-label="Follow-up time" id="when" />
+    </p>
+    <details id="privateNotes">
+      <summary>Private notes</summary>
+      <small>Saved locally on this device. Use fictional details only.</small
+      ><textarea
+        placeholder="Private reminders, context or questions"
+        aria-label="Private notes"
+        id="notes"
+      ></textarea>
+    </details>
+    <small id="statusMsg"></small>
+    <p>Practice only. No calls, messages or recordings.</p>
+  </article>
+  <article id="scriptPane">
+    <div class="coachHead">
+      <h2>Conversation coach</h2>
+      <div class="coachTabs">
+        <button id="liveBtn">Call script</button
+        ><button id="trainBtn">Practice</button>
+      </div>
+    </div>
+    <div id="liveCoach">
+      <div class="lineBox">
+        <div class="headline">Opening line · <span id="lane"></span></div>
+        <small>Confirm affiliation before use</small>
+        <p id="pitch"></p>
+      </div>
+      <div class="askBox">
+        <div class="headline">Ask after permission</div>
+        <div id="ask"></div>
+      </div>
+      <div id="coach">
+        <button id="drill">Random cue</button
+        ><label class="headline" for="reply">They say</label>
+        <select id="reply" aria-label="Owner response"></select>
+        <button id="reveal" hidden>Show suggested reply</button>
+        <div id="answer">
+          <div class="headline">Your reply</div>
+          <p id="say"></p>
+          <div class="listen">
+            <strong>Coach’s cue</strong> <span id="cue"></span>
+          </div>
+          <p id="closeLine"></p>
+        </div>
+      </div>
+      <h3>Property notes</h3>
+      <p id="why"></p>
+      <section
+        style="
+          padding: 10px 13px;
+          background: #f5f2e8;
+          border-left: 4px solid #b48438;
+          font-size: 14px;
+        "
+      >
+        <small>EXAMPLE · Verify status & representation</small>
+        <div id="fact"></div>
+        <div id="history"></div>
+        <a target="_blank" id="record">Property record ↗</a>
+        <div id="eq"></div>
+        <details id="equity">
+          <summary>Equity worksheet · scenario only</summary>
+          Use the same property for both inputs. Enter zero only if debt-free.
+          Resets on prospect change.<br /><label
+            >Estimated value $
+            <input type="number" min="0" step="any" id="val" /></label
+          ><br /><label
+            >All secured debt $
+            <input type="number" min="0" step="any" id="debt" /></label
+          ><br /><output id="balance"></output>
+        </details>
+      </section>
+      <details id="calc">
+        <summary>Compare selling as-is with doing the work</summary>
+        <p>
+          Use owner-provided estimates. Enter zero for no extra cost. Saved
+          privately on this card.
+        </p>
+        <div id="math">
+          <label
+            >As-is sale price<input
+              id="m0"
+              type="number"
+              min="0"
+              step="any"
+              placeholder="$" /></label
+          ><label
+            >Sale price after work<input
+              id="m1"
+              type="number"
+              min="0"
+              step="any"
+              placeholder="$" /></label
+          ><label
+            >Repair estimate<input
+              id="m2"
+              type="number"
+              min="0"
+              step="any"
+              placeholder="$" /></label
+          ><label
+            >Extra carrying costs<input
+              id="m3"
+              type="number"
+              min="0"
+              step="any"
+              placeholder="$" /></label
+          ><label
+            >As-is selling costs<input
+              id="m4"
+              type="number"
+              min="0"
+              step="any"
+              placeholder="$" /></label
+          ><label
+            >Selling costs after work<input
+              id="m5"
+              type="number"
+              min="0"
+              step="any"
+              placeholder="$"
+          /></label>
+        </div>
+        <output id="gain"></output>
+        <small
+          >Illustrative proceeds before debt payoff and taxes. Confirm estimates
+          and review with broker before sharing.</small
+        >
+      </details>
+      <details>
+        <summary>Optional contractor introduction</summary>
+        <p>
+          Only if they want help pricing work. “I work with [name and company]
+          on projects. [Disclose any financial interest.] Would you like their
+          contact info so you can get a separate estimate? You can use anyone
+          you like.”
+        </p>
+        Verify the relationship first. Ask separately before sharing their
+        details. Keep brokerage independent of hiring anyone.
+      </details>
+      <details>
+        <summary>Debrief and sources</summary>
+        Capture their exact words, decision, timing, representation, permission
+        and agreed next step. Practice one improvement on the next round.
+      </details>
+    </div>
+    <div id="practiceCoach" hidden>
+      <label class="headline" for="scenario">Choose a situation</label
+      ><select id="scenario"></select>
+      <div class="askBox">
+        <div class="headline">They say</div>
+        <div id="ownerLine"></div>
+      </div>
+      <label class="headline" for="myLine">Your reply</label
+      ><textarea
+        id="myLine"
+        placeholder="Type what you’d say on the call"
+      ></textarea
+      ><button id="tryLine">Check my reply</button>
+      <button id="again">Start over</button>
+      <div class="lineBox" aria-live="polite">
+        <div class="headline">Coach’s cue</div>
+        <p id="practiceTip"></p>
+      </div>
+      <small>Practice only · No message sent or outcome logged</small>
+    </div>
+  </article>
+</main>
+<script src="examples.js"></script>
+<script src="station.js"></script>
+<script src="angles.js"></script>
+<script src="delivery.js"></script>
+<script src="guided.js"></script>
+<script src="conversation-engine.js"></script>
+<script src="conversation.js"></script>
+<script src="strategy.js"></script>

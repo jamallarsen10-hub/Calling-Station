@@ -1,0 +1,8 @@
+.env*
+*.csv
+*.key
+*.log
+*key.js
+my-tools-local.js
+node_modules/
+.DS_Store
